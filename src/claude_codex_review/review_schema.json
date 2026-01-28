@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "concerns", "suggestions", "summary"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["APPROVED", "CHANGES_REQUESTED"],
+      "description": "APPROVED if no blocking concerns, CHANGES_REQUESTED otherwise"
+    },
+    "concerns": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Blocking concerns that must be addressed"
+    },
+    "suggestions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Optional improvements (non-blocking)"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Brief summary of the review"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-codex-review"
+version = "0.1.0"
+description = "MCP server for orchestrating iterative code reviews between Claude and OpenAI Codex"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Gohar Anwar" }
+]
+keywords = ["mcp", "claude", "codex", "code-review", "ai", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "fastmcp>=0.1.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/goharanwar/claude-codex-review"
+Repository = "https://github.com/goharanwar/claude-codex-review"
+Issues = "https://github.com/goharanwar/claude-codex-review/issues"
+
+[project.scripts]
+claude-codex-review = "claude_codex_review.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_codex_review"]
